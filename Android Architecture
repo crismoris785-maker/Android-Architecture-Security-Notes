@@ -1,0 +1,84 @@
+The Android operating system is built on a layered stack, where each layer provides a specific set of services to the layer above it. This modularity is the foundation of Android’s "Defense in Depth" security strategy.
+
+1. The Linux Kernel
+The Linux Kernel is the "heart" of the Android system, providing low-level hardware management and core security.
+
+Key Functions:
+
+Drivers: Manages Audio, Camera, Bluetooth, Display, Wi-Fi, and USB.
+
+Resource Management: Handles process scheduling and memory allocation.
+
+Power Management: Optimizes battery life through the "Wakelock" system.
+
+Security Role:
+
+The Application Sandbox: Android assigns a unique User ID (UID) to each application. The kernel enforces this isolation, ensuring App A cannot access App B's memory or files without explicit permission.
+
+Binder IPC: A custom driver that facilitates secure Inter-Process Communication. It validates the identity of the calling process before allowing data transfer.
+
+2. Hardware Abstraction Layer (HAL)
+The HAL provides a standard interface that connects the higher-level Java API framework to the physical hardware.
+
+Key Functions:
+
+Standardizes interfaces for components (Audio, Camera, Sensors, etc.).
+
+Allows the OS to remain hardware-agnostic (the same Android code works on different hardware).
+
+Security Role:
+
+Access Control: By acting as a middleman, the HAL prevents applications from sending raw commands directly to the hardware, which could lead to system instability or hardware-level exploits.
+
+3. Native Libraries
+Written in C and C++, these libraries provide high-performance core functionality that the Android system relies on.
+
+Key Examples:
+
+SQLite: For structured data storage.
+
+SSL/BoringSSL: For encrypted network communication.
+
+Media Framework: Handles playback and recording of various media formats.
+
+Security Role:
+
+Hardened Code: These libraries are critical for security (e.g., encryption). They are frequently updated to patch memory corruption vulnerabilities (like buffer overflows) that are common in C-based code.
+
+4. Android Runtime (ART)
+Every Android application runs inside its own instance of the Android Runtime (ART). On older versions (pre-Android 5.0), this was the Dalvik Virtual Machine.
+
+Key Functions:
+
+Executes DEX (Dalvik Executable) files.
+
+Manages memory through Garbage Collection.
+
+Security Role:
+
+Isolated Execution: Because each app runs in its own runtime instance, a crash or a malicious script in one app is contained and cannot easily bring down the entire OS or compromise other apps.
+
+5. Android Framework (Java API Framework)
+This layer provides the building blocks (APIs) that developers use to create apps.
+
+Key Components:
+
+Activity Manager: Manages the lifecycle of apps.
+
+Package Manager: Tracks installed apps and their metadata.
+
+Resource Manager: Provides access to non-code assets (strings, graphics).
+
+Security Role:
+
+Permission Enforcement: This is where the OS checks if an app has the right to access sensitive data (Contacts, Location, Microphone).
+
+Intent Security: Ensures that messages sent between apps are properly filtered and directed.
+
+6. Applications Layer
+The topmost layer where user-installed apps and pre-installed system apps reside.
+
+Security Role:
+
+App Signing: All Android apps must be digitally signed by the developer. This ensures that updates come from the original author and that the app hasn't been tampered with.
+
